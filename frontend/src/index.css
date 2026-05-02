@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-bg: #050505;
+  --color-cyber-surface: #0d0d0d;
+  --color-cyber-surface-hover: #151515;
+  --color-cyber-primary: #00ffcc;
+  --color-cyber-secondary: #ff0055;
+  --color-cyber-border: #1a1a1a;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-gray-300 font-sans antialiased selection:bg-cyber-primary selection:text-black;
+  }
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(13, 13, 13, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-hover:hover {
+  background: rgba(21, 21, 21, 0.8);
+  border-color: rgba(0, 255, 204, 0.3);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00ffcc;
+}
+
+/* Neon Glows */
+.neon-text-primary {
+  text-shadow: 0 0 8px rgba(0, 255, 204, 0.4);
+}
+
+.neon-border-primary {
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+}
+
+.neon-border-primary:hover {
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+}
+
+/* Animations */
+@keyframes pulse-slow {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
